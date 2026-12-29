@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>렉처포트 · 발표 마지막 · 세 시점 로드맵</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1b1f24;
+    --muted: #5b6166;
+    --line: #dcdcd6;
+    --accent: #1f4b3f;
+    --accent-soft: #e8efeb;
+    --bg: #f4f4f1;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 24px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 24px 18px;
+  }
+  .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 700;
+  }
+  h1 {
+    margin: 6px 0 0;
+    font-size: clamp(32px, 3.8vw, 56px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 24px;
+  }
+  .badge {
+    margin: 0 0 4px;
+    padding: 6px 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 8px solid var(--accent);
+    padding: 20px 22px;
+  }
+  .when {
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .col h2 {
+    margin: 0;
+    font-size: clamp(28px, 2.4vw, 36px);
+    line-height: 1.35;
+  }
+  .col p {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.55;
+  }
+  .col .change {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .col .change strong { color: var(--ink); }
+  .survey {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--accent);
+    padding: 10px 16px;
+  }
+  .survey p {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.45;
+  }
+  .footer {
+    margin: 0;
+    color: var(--muted);
+    font-size: 24px;
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .slide { padding: 18px 16px 22px; gap: 12px; }
+    .main { grid-template-columns: minmax(0, 1fr); }
+    .col { padding: 18px; }
+    .survey-grid { grid-template-columns: minmax(0, 1fr); }
+    .footer { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main class="slide">
+  <header class="top">
+    <div>
+      <p class="kicker">렉처포트 · 발표 마지막</p>
+      <h1>세 시점의 로드맵</h1>
+      <p class="sub">일주일 뒤 누락 보완 → 한 달 뒤 최종 측정 → 세 달 뒤 운영/다음 범위</p>
+    </div>
+    <p class="badge">한눈에 보기</p>
+  </header>
+
+  <div class="main">
+    <section class="col" aria-label="일주일 뒤">
+      <p class="when">일주일 뒤</p>
+      <h2>누락 보완/재실행</h2>
+      <p>반복 누락 문항의 필수 포인트를 프롬프트/스킬에 보완하고 test1을 다시 실행.</p>
+      <p class="change">달라지는 점: <strong>누락 7건</strong> 감소 여부 확인.</p>
+    </section>
+
+    <section class="col" aria-label="한 달 뒤">
+      <p class="when">한 달 뒤</p>
+      <h2>최종 평가 준비/측정</h2>
+      <p>보완 결과를 반영해 최종 평가용 세트를 동결하고 측정.</p>
+      <p class="change">달라지는 점: <strong>0건/3분 이내</strong> 목표 충족 여부 확인. 측정 전 값은 '아직'.</p>
+    </section>
+
+    <section class="col" aria-label="세 달 뒤">
+      <p class="when">세 달 뒤</p>
+      <h2>운영/다음 범위</h2>
+      <p>실사용 루틴에 정착시키고 개선점을 수집해 다음 버전 범위를 정함.</p>
+      <p class="change">달라지는 점: 사용/개선 반영 상태가 일관되게 유지되는지 확인.</p>
+    </section>
+  </div>
+
+  <section class="survey" aria-label="조원 평가와 고도화 항목">
+    <p><strong>조원 평가 1건(예비/사례):</strong> 평균 4.42/5 · 최저 3(디자인) · 2분/오류 0. <strong>고도화 작업:</strong> 음성+강의 병합/STT · 전사 미리보기/출처 · 개인정보/보관.</p>
+  </section>
+
+  <p class="footer">기준: topic.html/score.html · 측정 전 값은 '아직' · 외부 라이브러리 없이 만든 단일 HTML</p>
+</main>
+</body>
+</html>

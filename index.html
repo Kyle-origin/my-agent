@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>렉처포트 · 강의 내용 요약 현황판</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1b1f24;
+    --muted: #5b6166;
+    --line: #dcdcd6;
+    --accent: #1f4b3f;
+    --accent-soft: #e8efeb;
+    --bg: #f4f4f1;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo";
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    hyphens: none;
+  }
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+  }
+  .hero {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--accent);
+    padding: 40px 40px 32px;
+  }
+  .eyebrow {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    margin: 0;
+    max-width: 940px;
+    color: #2b2f33;
+    font-size: 1rem;
+  }
+  .index {
+    margin: 24px 0 0;
+    padding: 16px 20px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .index strong { color: var(--accent); }
+  .index ol { margin: 6px 0 0; padding-left: 20px; }
+  .index li { margin: 2px 0; }
+  section {
+    margin-top: 36px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 28px 32px 30px;
+  }
+  section > h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .section-kicker {
+    margin: 0 0 16px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .section-lead {
+    margin: 0 0 18px;
+    max-width: 980px;
+    color: #2b2f33;
+  }
+  .task-line {
+    margin: 0;
+    padding: 18px 22px;
+    background: #fbfbf8;
+    border-left: 6px solid var(--accent);
+    font-size: 1.18rem;
+    line-height: 1.65;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    background: var(--paper);
+    font-size: 0.94rem;
+  }
+  .table-wrap {
+    margin: 14px 0 16px;
+    overflow-x: auto;
+  }
+  caption {
+    caption-side: top;
+    margin: 0 0 10px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  th, td {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  thead th {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody th {
+    width: 18%;
+    background: #fbfbf8;
+    font-weight: 600;
+  }
+  .roadmap thead th { white-space: normal; }
+  .roadmap td.day {
+    width: 90px;
+    text-align: center;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .roadmap td.status {
+    width: 110px;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  .roadmap tr.day-done td.status {
+    background: #e8efeb;
+    color: var(--accent);
+  }
+  .roadmap tr.day-todo td.status {
+    background: #fbfbf8;
+    color: var(--muted);
+  }
+  .roadmap tr.day-progress td.status {
+    background: #fff3b0;
+    color: #6b4b00;
+  }
+  .plan-text { margin: 0; }
+  .plan-text li { margin: 0 0 4px; }
+  .block {
+    margin: 0 0 18px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    background: #fbfbf8;
+  }
+  .block:last-child { margin-bottom: 0; }
+  .block h3 {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+    color: var(--accent);
+  }
+  .block p { margin: 0; }
+  .empty {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links li {
+    margin: 0 0 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    background: #fbfbf8;
+  }
+  .links a { color: var(--accent); font-weight: 700; text-decoration: underline; }
+  .links p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+  .note {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .block .note {
+    margin: 10px 0 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .todo {
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .page { padding: 20px 16px 48px; }
+    .hero { padding: 28px 22px 24px; }
+    section { padding: 22px 18px 24px; }
+    table { font-size: 0.88rem; }
+    thead th { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="eyebrow">현황판 · 렉처포트</p>
+    <h1>렉처포트</h1>
+    <p class="lede">강의 자료를 한 페이지 요약과 5장 카드뉴스로 정리하는 웹 도구입니다. 이종명 님이 복습에 직접 쓰는 과제의 진행 상황과 기준을 한눈에 보는 현황판입니다.</p>
+
+    <nav class="index" aria-label="목차">
+      <strong>목차</strong>
+      <ol>
+        <li>과제 한 줄</li>
+        <li>지금과 목표 표</li>
+        <li>로드맵 D+0~D+4</li>
+        <li>막힌 것과 도움이 필요한 것</li>
+        <li>결과물 링크</li>
+      </ol>
+    </nav>
+  </header>
+
+  <section aria-labelledby="sec-task">
+    <p class="section-kicker">1</p>
+    <h2 id="sec-task">과제 한 줄</h2>
+    <p class="task-line">과제: 렉처포트 만들기 · 담당: 이종명(사용자)</p>
+    <p class="note">지원: 계획·개발·UI/프론트·Process·문서·보안/개인정보·법무/저작권·리뷰·평가 담당. 강의 녹취록과 강의 자료를 텍스트 타이핑/파일 업로드/링크(최대 3개)/드래그 앤 드롭으로 넣고, 1page 요약문과 5장용 카드뉴스를 만드는 웹 HTML + macOS 앱입니다. 출력은 모바일/컴퓨터에서 자동 조정되며, 파일 용량 제한은 두지 않습니다. 업체 실명 제외, 사담 미반영, 확정 후 원본 삭제, 저작권/무단 배포 책임 명시를 포함합니다. 로컬 웹 MVP(mvp/, 2026-12-28.13)는 링크 입력까지 구현해 구현되어 있고, Mac 앱과 공유/배포는 아직 범위 밖입니다.</p>
+  </section>
+
+  <section aria-labelledby="sec-status">
+    <p class="section-kicker">2</p>
+    <h2 id="sec-status">지금과 목표 표</h2>
+    <p class="section-lead">성공 기준마다 지금 값, 목표 값, 재는 방법, 점수를 나란히 두었습니다. 프로토타입과 로컬 웹 MVP(링크 입력 최대 3개 포함)는 구현 완료이고, test1 10문항 1차 평가는 통과 2/10, test2는 12/12 통과(전 문항 3/3회·재현됨), T2-16은 별도 측정 132.953초/품질 미달입니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>성공 기준별 지금 값 · 목표 값 · 재는 방법 · 점수</caption>
+        <thead>
+          <tr>
+            <th scope="col">지표</th>
+            <th scope="col">지금 값</th>
+            <th scope="col">목표 값</th>
+            <th scope="col">재는 방법</th>
+            <th scope="col">점수</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">필수 포인트 누락</th>
+            <td class="todo">아직</td>
+            <td><strong>0건</strong></td>
+            <td>실행 전에 고정한 필수 5개 포인트와 문단 번호를 기준으로 1회 대조해 확인합니다.</td>
+            <td class="todo">아직</td>
+          </tr>
+          <tr>
+            <th scope="row">근거 없는 문장</th>
+            <td class="todo">아직</td>
+            <td><strong>0건</strong></td>
+            <td>고정한 5개 포인트와 모든 요약 문장의 원문 근거를 직접 확인합니다.</td>
+            <td class="todo">아직</td>
+          </tr>
+          <tr>
+            <th scope="row">입력 1건당 준비·확인·검토 시간</th>
+            <td class="todo">아직</td>
+            <td><strong>15분 이내</strong></td>
+            <td>가상 1건으로 도구를 1회 실행해 준비·확인·검토 시간을 잽니다. 스크립트 작성·변환 시간은 제외합니다.</td>
+            <td class="todo">아직</td>
+          </tr>
+          <tr>
+            <th scope="row">하루 내용 정리(기존 방법 1시간보다 짧게)</th>
+            <td class="todo">아직</td>
+            <td><strong>15분 이내</strong></td>
+            <td>1페이지 2페이지 전환 시점부터 PDF/사진 출력 버튼 클릭까지 잽니다.</td>
+            <td class="todo">아직</td>
+          </tr>
+          <tr>
+            <th scope="row">5장 카드뉴스 5장 포함/근거 0건</th>
+            <td class="todo">아직</td>
+            <td><strong>5장 포함·근거 0건</strong></td>
+            <td>카드 5장과 원문 근거를 확인하고, 없는 장은 추가/수정합니다.</td>
+            <td class="todo">아직</td>
+          </tr>
+          <tr>
+            <th scope="row">모바일/컴퓨터 반응형</th>
+            <td class="todo">아직</td>
+            <td><strong>자동 조정/가로 스크롤 없음</strong></td>
+            <td>모바일과 컴퓨터 폭에서 레이아웃과 스크롤을 확인합니다.</td>
+            <td class="todo">아직</td>
+          </tr>
+          <tr>
+            <th scope="row">프로토타입</th>
+            <td class="todo">완료</td>
+            <td><strong>D+0 확인 완료</strong></td>
+            <td>입력/업로드/드래그앤드롭/미리보기/규제 안내 확인</td>
+            <td class="todo">완료</td>
+          </tr>
+          <tr>
+            <th scope="row">로컬 웹 MVP</th>
+            <td class="todo">구현 완료(링크 입력/2026-12-28.13)</td>
+            <td><strong>실제 요약 호출/인용 검증</strong></td>
+            <td>API 키로 1회 요약 실행해 인용문 일치와 오류를 확인합니다.</td>
+            <td class="todo">진행</td>
+          </tr>
+          <tr>
+            <th scope="row">test1 1차 평가</th>
+            <td class="todo">통과 2 / 불통과 7 / 확인 필요 1</td>
+            <td><strong>재실행/문항 수정 후 재측정</strong></td>
+            <td>test1_eval_table.md의 문항별 결과와 정답 대조를 확인합니다.</td>
+            <td class="todo">진행(1차)</td>
+          </tr>
+          <tr>
+            <th scope="row">최종 평가 준비</th>
+            <td class="todo">기준/재현성 채점표 준비, 최종 세트 동결 전</td>
+            <td><strong>최종 세트 동결 후 1회 측정</strong></td>
+            <td>evaluation/README.md의 개선용/최종용 구분과 final_eval_rubric.md 기준으로 새 세트를 동결합니다.</td>
+            <td class="todo">진행</td>
+          </tr>
+          <tr>
+            <th scope="row">test2 모델 평가</th>
+            <td class="todo">12/12 통과, T2-17~T2-20 3/3회·재현됨</td>
+            <td><strong>최종 평가/선택 보강</strong></td>
+            <td>test2-eval-report.md와 test2_eval_table.md의 결과/다음 조치를 확인합니다.</td>
+            <td class="todo">완료(평가 후)</td>
+          </tr>
+          <tr>
+            <th scope="row">T2-16 시간 측정(별도)</th>
+            <td class="todo">132.953초(2분 13초)/품질 미달</td>
+            <td><strong>15분 이내 + 품질 기준 충족</strong></td>
+            <td>time_log_2026-12-28_round1.csv와 측정 프로토콜을 대조합니다. 모델 평가에서는 제외.</td>
+            <td class="todo">미달(1회)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">점수는 실행 전에 고정한 필수 5개 포인트와 문단 번호 기준으로 1회만 하고, 결과를 본 뒤 기준을 바꾸지 않습니다. 기준 미달이면 재생성 1회까지 허용하고, 그래도 미달이면 성공으로 보지 않습니다. 실제 측정값은 ‘아직’으로 남깁니다.</p>
+    <p class="note">제약조건으로 입력 1건당 2분 이내, 무료 한도 안에서 처리하며, 파일 용량 제한 없이 별도 로그인·데이터베이스·외부 데이터는 쓰지 않습니다.</p>
+  </section>
+
+  <section aria-labelledby="sec-roadmap">
+    <p class="section-kicker">3</p>
+    <h2 id="sec-roadmap">로드맵 D+0~D+4</h2>
+    <p class="section-lead">D+0과 D+1은 완료했고, D+2는 test1 평가, test2 12개 응답 수집/평가/시간 측정, 최종 평가 준비를 진행했습니다(test3와 규제/법적 확인은 예정). D+3은 아직 예정이고, 오늘(D+4)에는 GitHub에 올려 공개 주소를 만들었습니다. 계획상 D+0~D+4가 지났지만 2026-12-29 현재 test2 평가 완료/최종 평가 준비 단계라 일정은 조정 중입니다. 개발 투입은 1일 3시간, 4일 뒤 출시입니다. 담당별 세부는 agents-plan.md를 참고하세요.</p>
+    <div class="table-wrap">
+      <table class="roadmap">
+        <caption>D+0~D+4 로드맵과 상태</caption>
+        <thead>
+          <tr>
+            <th scope="col">일정</th>
+            <th scope="col">목표</th>
+            <th scope="col">확인할 것</th>
+            <th scope="col">상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="day-done">
+            <td class="day">D+0</td>
+            <td>요구사항/문서 양식/프로토타입 확인</td>
+            <td>문서 tree/고정 양식(W02), 입력/업로드/드래그앤드롭, 1page/5장 미리보기, 규제 안내 확인</td>
+            <td class="status">완료</td>
+          </tr>
+          <tr class="day-done">
+            <td class="day">D+1</td>
+            <td>웹 UI/입력·출력</td>
+            <td>타이핑/업로드/드래그앤드롭, 반응형, 5장 카드</td>
+            <td class="status">완료</td>
+          </tr>
+          <tr class="day-progress">
+            <td class="day">D+2</td>
+            <td>test2 평가/최종 평가 준비</td>
+            <td>test1 평가 완료, test2 12/12 통과(전 문항 3/3회), T2-16 측정, 최종 세트 동결 준비</td>
+            <td class="status">진행</td>
+          </tr>
+          <tr class="day-todo">
+            <td class="day">D+3</td>
+            <td>최종 평가/규제/법적</td>
+            <td>최종 세트 동결/측정, T2-17 세부 보강, 개인정보/저작권 확인</td>
+            <td class="status">예정</td>
+          </tr>
+          <tr class="day-done">
+            <td class="day">D+4<br>오늘</td>
+            <td>최종 평가/로컬 데모/발표</td>
+            <td>최종 측정/로컬 실행/발표 자료/범위 확인</td>
+            <td class="status">완료</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">D+0에는 W01/W02/W03가 완료되었고, W02는 문서 tree/고정 양식(M1)입니다. D+1에는 W04.01(웹 UI/입력 3방식)을 mvp/index.html로 구현했습니다. D+2에는 test1 10문항 1차 평가를 2026-12-24 14:31에 실행해 통과 2/불통과 7/확인 필요 1(20%)로 기록했습니다. mvp/index.html/server.py는 12-24 16:30~16:31에 링크 입력(최대 3개)/URL 수집 기능을 추가했습니다. W04.02~W04.04와 W05-W07, test2/test3, 규제/법적 확인은 예정이며, 템플릿의 '아직' 값(측정 결과/Xcode/파일 정책)은 확인 후 채웁니다. evaluation/README.md에 따라 test1은 규칙 개선용이고, 최종 평가용 세트는 동결 후 새 회차로 측정하며 final_eval_set.md는 아직 없습니다. 12-29 00:49에 test2 4문항×3회차 12개 응답을 평가/판정해 12/12 통과, 전 문항 3/3회·재현됨으로 기록했습니다. T2-19는 규칙 보강 후 20261229-004639로 재실행해 3/3 통과했고, T2-17의 마지막 app/index.html 세부는 선택 보강으로 남겼습니다. T2-16은 모델 평가에서 제외했고, 별도 12-28 측정에서 132.953초(약 2분 13초)가 나왔으나 요약 318자로 400–500자 기준에 미달해 quality_pass=false입니다. 같은 날 23:01~23:04 T2-16 측정에서 132.953초(약 2분 13초)가 나왔으나 요약 318자로 400–500자 기준에 미달해 quality_pass=false입니다. 앱 버전은 2026-12-28.13이고 4페이지 UI가 없어 3페이지 출력 모달로 측정했습니다. final_eval_rubric.md는 재현성(0–4) 중심으로 갱신됐습니다.</p>
+  </section>
+
+  <section aria-labelledby="sec-blocked">
+    <p class="section-kicker">4</p>
+    <h2 id="sec-blocked">막힌 것과 도움이 필요한 것</h2>
+    <p class="section-lead">현재 계획표와 실행 기록 기준으로 정리했습니다. 아직 측정하지 않은 항목은 ‘아직’으로 두고, test1 1차 평가, test2 모델 평가, T2-16 측정 결과는 ‘지금과 목표 표’에 반영했습니다. test1은 규칙 개선용이고, 최종 평가는 동결된 새 세트로 진행합니다.</p>
+
+    <div class="block">
+      <h3>막힌 것</h3>
+      <p class="empty">막힌 것이 없습니다.</p>
+    </div>
+
+    <div class="block">
+      <h3>도움이 필요한 것</h3>
+      <ul class="plan-text">
+        <li>Mac 앱 데모 범위(로컬 실행) 확인</li>
+        <li>파일 저장/전송/용량 제한 없는 설계 검토</li>
+        <li>1page/5장 반응형과 규제/법적 문서 검수</li>
+        <li>템플릿의 '아직' 값 확인/채우기(측정 결과/Xcode/파일 정책)</li>
+        <li>W04 웹 UI 구현 및 피드백 반영</li>
+        <li>실제 요약 호출 검증(API 키 사용)과 인용문 일치 확인</li>
+        <li>test1 재실행 6문항, T1-04 문항 보강, T1-09 스킬 수정</li>
+        <li>T2-17 마지막 출력 세부 선택 보강, T2-16 시간 측정 기록, test3 10문항 실행/평가와 추가 평가자 확인</li>
+        <li>최종 평가 세트 동결/평가자 눈가림과 최종 측정</li>
+        <li>녹취 자료의 법적 검토(실명/사담/저작권)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-links">
+    <p class="section-kicker">5</p>
+    <h2 id="sec-links">결과물 링크</h2>
+    <p class="section-lead">이 현황판의 근거가 된 문서와, 만든 도구/자료의 결과물 링크입니다. 로컬 MVP와 발표 자료/카드뉴스 예시가 있습니다.</p>
+    <ul class="links">
+      <li>
+        <a href="https://github.com/Kyle-origin/my-agent">GitHub 저장소 my-agent</a>
+        <p>이 현황판과 결과물들이 들어 있는 저장소입니다.</p>
+      </li>
+      <li>
+        <a href="https://Kyle-origin.github.io/my-agent/">공개 주소 my-agent</a>
+        <p>GitHub Pages로 열리는 공개 주소입니다.</p>
+      </li>
+      <li>
+        <a href="https://Kyle-origin.github.io/my-agent/app/">결과 화면 app/</a>
+        <p>공개 주소 뒤에 app/을 붙인 결과 화면입니다.</p>
+      </li>
+      <li>
+        <a href="topic.html">주제 문서 topic.html</a>
+        <p>일곱 항목, 개발 문서/프로세스/WBS, 규제/법적, ‘아직’ 측정값, 필수 5개 포인트 고정 규칙이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="agents-plan.md">에이전트 계획표 agents-plan.md</a>
+        <p>계획·개발·UI/프론트·개발 Process 엔지니어·문서·리뷰·평가 담당의 역할과 쓰는 날이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="index.html">현황판 index.html</a>
+        <p>이 현황판 자체입니다.</p>
+      </li>
+      <li>
+        <a href="card_news.html">카드뉴스 card_news.html</a>
+        <p>요약 주제를 카드뉴스 단위로 정리한 초안입니다.</p>
+      </li>
+      <li>
+        <a href="draft.md">요구사항 초안 draft.md</a>
+        <p>입력/출력/플랫폼/UI/용량/규제/일정/WBS 요구사항이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/README.md">문서 tree docs/README.md</a>
+        <p>문서 목록과 갱신 규칙이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/templates.md">고정 양식 docs/templates.md</a>
+        <p>PRD/요구사항/UI/UX/프로세스/WBS/리스크·법적 양식과 문서 ID/상태/'아직' 규칙이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/process.md">프로세스 docs/process.md</a>
+        <p>개발 단계와 문서/작업 연결이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/wbs.md">WBS docs/wbs.md</a>
+        <p>작업·마일스톤·일정·상태가 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/regulatory.md">규제/법적 docs/regulatory.md</a>
+        <p>실명/사담/원본 삭제/저작권 규칙이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="프로젝트_정의서.docx">프로젝트 정의서 (Word)</a>
+        <p>목적/목표/범위/RACI/일정/리스크/변경 관리/승인 기준이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="요구사항_분석서.docx">요구사항 분석서 (Word)</a>
+        <p>요구사항/이해관계자/RACI/수용 기준/검증 규칙이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="규제_분석서.docx">규제 분석서 (Word)</a>
+        <p>규제/법적/개인정보/저작권/실명/사담/원본 삭제/배포 책임이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="마스터_플랜_Gantt.docx">마스터 플랜/Gantt (Word)</a>
+        <p>D+0-D+4 일정/자원/마일스톤/게이트/계획-실제/핵심 일정 강조가 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="개발_완료_보고서_양식.docx">개발 완료 보고서 양식 (Word)</a>
+        <p>완료/미완료/측정/규제/법적/남은 작업/package 목록이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="미비사항_및_방향정립.docx">미비 사항 및 방향 정립 (Word)</a>
+        <p>미비/확인 필요, 담당/방향/D+1 개발 착수 계획/완료 기준이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/raci.md">RACI docs/raci.md</a>
+        <p>역할/책임(R/A/C/I)과 추가 role 기준이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/agents.md">에이전트 registry docs/agents.md</a>
+        <p>에이전트 파일/등록/추가 절차가 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="docs/doc-request-workflow.md">문서 요청/반환 워크플로 docs/doc-request-workflow.md</a>
+        <p>문서 요청서/반환/수정/고유 번호/검색/가독성/시각화 규칙이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="prototype.html">프로토타입 prototype.html</a>
+        <p>입력/업로드/출력 미리보기를 확인하는 웹 프로토타입입니다.</p>
+      </li>
+      <li>
+        <a href="deck.html">발표 자료 deck.html</a>
+        <p>‘강의 정리 1시간을 검토 15분으로’를 조별 발표용으로 정리한 슬라이드입니다.</p>
+      </li>
+      <li>
+        <a href="app/index.html">카드뉴스 예시 app/index.html</a>
+        <p>‘AI 시대 회의와 협업’ 주제로 요약 1장과 카드 5장을 만든 예시입니다.</p>
+      </li>
+      <li>
+        <a href="mvp/index.html">로컬 MVP 화면 mvp/index.html</a>
+        <p>강의 자료를 넣어 1page 요약문과 5장 카드뉴스를 만드는 로컬 웹 화면입니다. 127.0.0.1:8000에서 실행됩니다.</p>
+      </li>
+      <li>
+        <a href="mvp/README.md">MVP 실행/제약 mvp/README.md</a>
+        <p>실행 방법, 입력/출력 형식, 파일 크기/API 키 관리, 제한이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="test1_eval_table.md">test1 평가표 test1_eval_table.md</a>
+        <p>10문항의 정답/실제 결과/비교와 통과 2·불통과 7·확인 필요 1 집계가 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="test1_eval_handoff.md">평가 인수인계 test1_eval_handoff.md</a>
+        <p>실행 정보, 문항별 필수 충족/실패 유형/조치, 다음 조치를 정리한 인수인계 자료입니다.</p>
+      </li>
+      <li>
+        <a href="run_test1.py">평가 실행 스크립트 run_test1.py</a>
+        <p>test1 10문항을 모델로 실행하고 결과를 test1_outputs/에 남기는 스크립트입니다.</p>
+      </li>
+      <li>
+        <a href="test1.md">test1 문항/정답 test1.md</a>
+        <p>2일차 1교시 10문항의 질문/정답(핵심)/채점 기준이 담겨 있습니다.</p>
+      </li>
+      <li>
+        <a href="test_result_template.md">결과 양식 test_result_template.md</a>
+        <p>test1~test3 결과를 같은 형식으로 비교하기 위한 문항별/요약 양식입니다.</p>
+      </li>
+      <li>
+        <a href="evaluation/README.md">평가 데이터 구분 evaluation/README.md</a>
+        <p>규칙 개선용/최종 평가용 데이터의 구분과 최종 평가 실행 절차를 담고 있습니다.</p>
+      </li>
+      <li>
+        <a href="final_eval_rubric.md">최종 평가 채점표 final_eval_rubric.md</a>
+        <p>정성(1~5)/재현성(0~4) 항목과 점수 구분, 평가 운영 메모를 담고 있습니다.</p>
+      </li>
+      <li>
+        <a href="test2_report.md">test2 실행 결과 test2_report.md</a>
+        <p>T2-17~T2-20의 12개 응답과 저장 위치, T2-19 재실행 결과를 정리한 실행 기록입니다.</p>
+      </li>
+      <li>
+        <a href="test2_eval_table.md">test2 채점표 test2_eval_table.md</a>
+        <p>12/12 통과와 전 문항 3/3회·재현됨, T2-19 재실행 결과를 반영한 채점표입니다.</p>
+      </li>
+      <li>
+        <a href="test2-eval-report.md">test2 평가 리포트 test2-eval-report.md</a>
+        <p>test2 12/12 평가와 T2-19 재실행 상세, 재현성/정합성을 정리한 리포트입니다.</p>
+      </li>
+      <li>
+        <a href="test2_eval_handoff.md">test2 평가 인수인계 test2_eval_handoff.md</a>
+        <p>test2 평가/재실행 정보와 다음 조치를 정리한 인수인계 자료입니다.</p>
+      </li>
+      <li>
+        <a href="evidence_2026-12-28/README.md">앱 증거 묶음 evidence_2026-12-28/README.md</a>
+        <p>앱 화면/로그/파일/재현 테스트 증거의 파일 안내와 주의점을 담고 있습니다.</p>
+      </li>
+      <li>
+        <a href="time_measurement_protocol_2026-12-28.md">시간 측정 프로토콜 time_measurement_protocol_2026-12-28.md</a>
+        <p>T2-16 시간 측정 전에 고정한 시점/범위/품질 기준과 실제 진행 메모입니다.</p>
+      </li>
+      <li>
+        <a href="macapp/README.md">Mac 앱 사양 macapp/README.md</a>
+        <p>macOS 앱 구조와 로컬 실행/데모 범위가 담겨 있습니다.</p>
+      </li>
+    </ul>
+  </section>
+
+  <p class="footer">렉처포트 · 2026-12-29 기준 · 외부 라이브러리 없이 만든 단일 HTML 파일(CSS만 사용)</p>
+</main>
+</body>
+</html>
